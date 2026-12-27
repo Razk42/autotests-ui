@@ -1,3 +1,4 @@
+import pytest
 from playwright.sync_api import expect, sync_playwright
 
 BASE_URL = (
@@ -7,6 +8,8 @@ BASE_URL = (
 BROWSER_STATE_FILE = "browser-state.json"
 
 
+@pytest.mark.courses
+@pytest.mark.regression
 def test_empty_courses_list():
     with sync_playwright() as playwright:
         # Регистрируемся и сохраняем состояние браузера
