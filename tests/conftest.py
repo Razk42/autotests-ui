@@ -8,6 +8,21 @@ REGISTRATION_URL = (
 BROWSER_STATE_FILE = "browser-state.json"
 
 
+@pytest.fixture
+def chromium_page(playwright: Playwright) -> Page:
+    """
+    Открывает новую страницу браузера без авторизации.
+
+    :param playwright: Экземпляр Playwright из плагина pytest-playwright.
+    :return: Новая страница браузера.
+    """
+    browser = playwright.chromium.launch(headless=False)
+
+    # Передаем страницу в тест, после теста закрываем браузер
+    yield browser.new_page()
+    browser.close()
+
+
 @pytest.fixture(scope="session")
 def initialize_browser_state(playwright: Playwright) -> None:
     """
