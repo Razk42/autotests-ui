@@ -1,6 +1,8 @@
 import allure
 from playwright.sync_api import Locator, Page, expect
+from ui_coverage_tool import ActionType, SelectorType
 
+from elements.ui_coverage import tracker
 from tools.logger import get_logger
 
 logger = get_logger("BASE_ELEMENT")
@@ -46,6 +48,38 @@ class BaseElement:
             logger.info(step)
             return self.page.get_by_test_id(locator).nth(nth)
 
+    def get_raw_locator(self, nth: int = 0, **kwargs) -> str:
+        """
+        Формирует XPath элемента для отчета о покрытии.
+        Playwright не отдает исходный селектор, поэтому собираем его сами.
+
+        :param nth: Индекс элемента среди найденных на странице.
+        :param kwargs: Значения для шаблона локатора.
+        :return: XPath элемента в виде строки.
+        """
+        locator = self.locator.format(**kwargs)
+        # В XPath нумерация начинается с 1
+        return f"//*[@data-testid='{locator}'][{nth + 1}]"
+
+    def track_coverage(
+            self,
+            action_type: ActionType,
+            nth: int = 0,
+            **kwargs
+    ) -> None:
+        """
+        Сохраняет действие с элементом в покрытие.
+
+        :param action_type: Тип действия, например клик или проверка текста.
+        :param nth: Индекс элемента среди найденных на странице.
+        :param kwargs: Значения для шаблона локатора.
+        """
+        tracker.track_coverage(
+            selector=self.get_raw_locator(nth, **kwargs),
+            action_type=action_type,
+            selector_type=SelectorType.XPATH
+        )
+
     def click(self, nth: int = 0, **kwargs) -> None:
         """
         Нажимает на элемент.
@@ -58,6 +92,8 @@ class BaseElement:
             locator = self.get_locator(nth, **kwargs)
             logger.info(step)
             locator.click()
+
+        self.track_coverage(ActionType.CLICK, nth, **kwargs)
 
     def check_visible(self, nth: int = 0, **kwargs) -> None:
         """
@@ -75,6 +111,8 @@ class BaseElement:
             logger.info(step)
             expect(locator).to_be_visible()
 
+        self.track_coverage(ActionType.VISIBLE, nth, **kwargs)
+
     def check_have_text(self, text: str, nth: int = 0, **kwargs) -> None:
         """
         Проверяет текст элемента.
@@ -91,3 +129,5 @@ class BaseElement:
             locator = self.get_locator(nth, **kwargs)
             logger.info(step)
             expect(locator).to_have_text(text)
+
+        self.track_coverage(ActionType.TEXT, nth, **kwargs)

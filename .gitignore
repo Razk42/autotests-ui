@@ -10,3 +10,7 @@ allure-results/
 allure-report/
 videos/
 tracing/
+coverage.html
+coverage-results/
+coverage-report.json
+coverage-history.json

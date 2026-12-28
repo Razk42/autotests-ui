@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     Настройки автотестов. Значения берутся из файла .env.
     """
     model_config = SettingsConfigDict(
+        extra="allow",  # Разрешаем в .env настройки ui-coverage-tool
         env_file=".env",
         env_file_encoding="utf-8",
         env_nested_delimiter="."

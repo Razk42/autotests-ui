@@ -34,6 +34,36 @@ jobs:
         run: |
           pytest -m regression --alluredir=allure-results --numprocesses 2
 
+      # История прошлых запусков нужна до генерации отчета
+      - name: Restore coverage history
+        if: always()
+        uses: actions/cache/restore@v6
+        with:
+          path: coverage-history.json
+          key: coverage-history-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            coverage-history-
+
+      - name: Generate coverage report
+        if: always()
+        run: ui-coverage-tool save-report
+
+      - name: Save coverage history
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: coverage-history.json
+          key: coverage-history-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: |
+            coverage.html
+            coverage-history.json
+
       - name: Upload Allure results
         if: always()  # Сохраняем результаты, даже если тесты упали
         uses: actions/upload-artifact@v7
