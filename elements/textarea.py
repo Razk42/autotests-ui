@@ -2,6 +2,9 @@ import allure
 from playwright.sync_api import Locator, expect
 
 from elements.base_element import BaseElement
+from tools.logger import get_logger
+
+logger = get_logger("TEXTAREA")
 
 
 class Textarea(BaseElement):
@@ -34,11 +37,13 @@ class Textarea(BaseElement):
         :param nth: Индекс элемента среди найденных на странице.
         :param kwargs: Значения для шаблона локатора.
         """
-        with allure.step(
-                f'Fill {self.type_of} "{self.name}" '
-                f'to value "{value}"'
-        ):
+        step = (
+            f'Fill {self.type_of} "{self.name}" '
+            f'to value "{value}"'
+        )
+        with allure.step(step):
             locator = self.get_locator(nth, **kwargs)
+            logger.info(step)
             locator.fill(value)
 
     def check_have_value(self, value: str, nth: int = 0, **kwargs) -> None:
@@ -49,9 +54,11 @@ class Textarea(BaseElement):
         :param nth: Индекс элемента среди найденных на странице.
         :param kwargs: Значения для шаблона локатора.
         """
-        with allure.step(
-                f'Checking that {self.type_of} "{self.name}" '
-                f'has a value "{value}"'
-        ):
+        step = (
+            f'Checking that {self.type_of} "{self.name}" '
+            f'has a value "{value}"'
+        )
+        with allure.step(step):
             locator = self.get_locator(nth, **kwargs)
+            logger.info(step)
             expect(locator).to_have_value(value)

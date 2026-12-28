@@ -1,6 +1,11 @@
 from typing import Pattern
 
+import allure
 from playwright.sync_api import Page, expect
+
+from tools.logger import get_logger
+
+logger = get_logger("BASE_COMPONENT")
 
 
 class BaseComponent:
@@ -20,4 +25,10 @@ class BaseComponent:
 
         :param expected_url: Регулярное выражение для адреса страницы.
         """
-        expect(self.page).to_have_url(expected_url)
+        step = (
+            'Checking that current url matches pattern '
+            f'"{expected_url.pattern}"'
+        )
+        with allure.step(step):
+            logger.info(step)
+            expect(self.page).to_have_url(expected_url)
