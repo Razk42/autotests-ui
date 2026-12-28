@@ -1,5 +1,8 @@
 import pytest
-from playwright.sync_api import Page, Playwright, expect
+from playwright.sync_api import Page, Playwright
+
+from pages.authentication.registration_page import RegistrationPage
+from pages.dashboard.dashboard_page import DashboardPage
 
 REGISTRATION_URL = (
     "https://nikita-filonov.github.io/"
@@ -35,25 +38,18 @@ def initialize_browser_state(playwright: Playwright) -> None:
     context = browser.new_context()
     page = context.new_page()
 
-    page.goto(REGISTRATION_URL)
-
-    email_input = page.get_by_test_id("registration-form-email-input")
-    email_input.locator("input").fill("user.name@gmail.com")
-
-    username_input = page.get_by_test_id("registration-form-username-input")
-    username_input.locator("input").fill("username")
-
-    password_input = page.get_by_test_id("registration-form-password-input")
-    password_input.locator("input").fill("password")
-
-    registration_button = page.get_by_test_id(
-        "registration-page-registration-button"
+    registration_page = RegistrationPage(page=page)
+    registration_page.visit(REGISTRATION_URL)
+    registration_page.registration_form.fill(
+        email="user.name@gmail.com",
+        username="username",
+        password="password"
     )
-    registration_button.click()
+    registration_page.click_registration_button()
 
     # Ждем окончания регистрации, чтобы сохранить готовое состояние
-    dashboard_title = page.get_by_test_id("dashboard-toolbar-title-text")
-    expect(dashboard_title).to_be_visible()
+    dashboard_page = DashboardPage(page=page)
+    dashboard_page.dashboard_toolbar_view.check_visible()
 
     context.storage_state(path=BROWSER_STATE_FILE)
     browser.close()

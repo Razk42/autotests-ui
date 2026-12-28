@@ -1,3 +1,5 @@
+import re
+
 from playwright.sync_api import Page
 
 from components.authentication.login_form_component import LoginFormComponent
@@ -44,9 +46,10 @@ class LoginPage(BasePage):
 
     def click_registration_link(self) -> None:
         """
-        Нажимает на ссылку "Registration".
+        Нажимает на ссылку "Registration" и проверяет переход.
         """
         self.registration_link.click()
+        self.check_current_url(re.compile(r".*/#/auth/registration"))
 
     def check_visible_wrong_email_or_password_alert(self) -> None:
         """

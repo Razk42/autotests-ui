@@ -39,8 +39,9 @@ class CourseViewMenuComponent(BaseComponent):
         """
         self.menu_button.click(nth=index)
 
-        self.edit_menu_item.check_visible(nth=index)
-        self.edit_menu_item.click(nth=index)
+        # На странице открыто только одно меню, поэтому индекс не нужен
+        self.edit_menu_item.check_visible()
+        self.edit_menu_item.click()
 
     def click_delete(self, index: int) -> None:
         """
@@ -50,5 +51,6 @@ class CourseViewMenuComponent(BaseComponent):
         """
         self.menu_button.click(nth=index)
 
-        self.delete_menu_item.check_visible(nth=index)
-        self.delete_menu_item.click(nth=index)
+        # На странице открыто только одно меню, поэтому индекс не нужен
+        self.delete_menu_item.check_visible()
+        self.delete_menu_item.click()
