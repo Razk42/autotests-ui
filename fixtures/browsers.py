@@ -9,18 +9,19 @@ from tools.playwright.pages import initialize_playwright_page
 from tools.routes import AppRoute
 
 
-@pytest.fixture
+@pytest.fixture(params=settings.browsers)
 def chromium_page(request: SubRequest, playwright: Playwright) -> Page:
     """
     Открывает новую страницу браузера без авторизации.
 
-    :param request: Объект pytest с информацией о текущем тесте.
+    :param request: Объект pytest с названием теста и браузером.
     :param playwright: Экземпляр Playwright из плагина pytest-playwright.
     :return: Новая страница браузера.
     """
     yield from initialize_playwright_page(
         playwright,
-        test_name=request.node.name
+        test_name=request.node.name,
+        browser_type=request.param
     )
 
 
@@ -53,7 +54,7 @@ def initialize_browser_state(playwright: Playwright) -> None:
     browser.close()
 
 
-@pytest.fixture
+@pytest.fixture(params=settings.browsers)
 def chromium_page_with_state(
         initialize_browser_state,
         request: SubRequest,
@@ -63,12 +64,13 @@ def chromium_page_with_state(
     Открывает новую страницу браузера с сохраненным состоянием.
 
     :param initialize_browser_state: Фикстура, сохраняющая состояние браузера.
-    :param request: Объект pytest с информацией о текущем тесте.
+    :param request: Объект pytest с названием теста и браузером.
     :param playwright: Экземпляр Playwright из плагина pytest-playwright.
     :return: Страница с уже авторизованной сессией.
     """
     yield from initialize_playwright_page(
         playwright,
         test_name=request.node.name,
+        browser_type=request.param,
         storage_state=settings.browser_state_file
     )

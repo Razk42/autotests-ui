@@ -3,12 +3,13 @@ from pathlib import Path
 import allure
 from playwright.sync_api import Page, Playwright
 
-from config import settings
+from config import Browser, settings
 
 
 def initialize_playwright_page(
         playwright: Playwright,
         test_name: str,
+        browser_type: Browser,
         storage_state: str | Path | None = None
 ) -> Page:
     """
@@ -17,10 +18,11 @@ def initialize_playwright_page(
 
     :param playwright: Экземпляр Playwright из плагина pytest-playwright.
     :param test_name: Название теста, используется в имени файла трейсинга.
+    :param browser_type: Браузер, в котором запускается тест.
     :param storage_state: Файл с сохраненным состоянием браузера.
     :return: Новая страница браузера.
     """
-    browser = playwright.chromium.launch(headless=settings.headless)
+    browser = playwright[browser_type].launch(headless=settings.headless)
     context = browser.new_context(
         base_url=settings.get_base_url(),
         storage_state=storage_state,
