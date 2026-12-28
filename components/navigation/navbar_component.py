@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -26,6 +27,7 @@ class NavbarComponent(BaseComponent):
             "Welcome title"
         )
 
+    @allure.step('Check visible navbar for user "{username}"')
     def check_visible(self, username: str) -> None:
         """
         Проверяет отображение названия приложения и приветствия.

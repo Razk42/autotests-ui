@@ -1,5 +1,6 @@
 from typing import Pattern
 
+import allure
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -36,6 +37,7 @@ class SidebarListItemComponent(BaseComponent):
             "Button"
         )
 
+    @allure.step('Check visible "{title}" sidebar list item')
     def check_visible(self, title: str) -> None:
         """
         Проверяет отображение пункта меню.

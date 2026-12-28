@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -21,6 +22,7 @@ class DashboardToolbarViewComponent(BaseComponent):
             "Title"
         )
 
+    @allure.step("Check visible dashboard toolbar view")
     def check_visible(self) -> None:
         """
         Проверяет, что отображается заголовок "Dashboard".

@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -27,6 +28,10 @@ class CreateCourseToolbarViewComponent(BaseComponent):
             "Create course"
         )
 
+    @allure.step(
+        'Check visible create course toolbar view, create course '
+        'button disabled: "{is_create_course_disabled}"'
+    )
     def check_visible(self, is_create_course_disabled: bool = True) -> None:
         """
         Проверяет отображение панели и доступность кнопки создания курса.

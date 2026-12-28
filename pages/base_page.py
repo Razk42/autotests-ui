@@ -1,5 +1,6 @@
 from typing import Pattern
 
+import allure
 from playwright.sync_api import Page, expect
 
 
@@ -20,13 +21,15 @@ class BasePage:
 
         :param url: Адрес страницы.
         """
-        self.page.goto(url, wait_until="networkidle")
+        with allure.step(f'Opening the url "{url}"'):
+            self.page.goto(url, wait_until="networkidle")
 
     def reload(self) -> None:
         """
         Перезагружает страницу.
         """
-        self.page.reload(wait_until="domcontentloaded")
+        with allure.step(f'Reloading page with url "{self.page.url}"'):
+            self.page.reload(wait_until="domcontentloaded")
 
     def check_current_url(self, expected_url: Pattern[str]) -> None:
         """
@@ -34,4 +37,8 @@ class BasePage:
 
         :param expected_url: Регулярное выражение для адреса страницы.
         """
-        expect(self.page).to_have_url(expected_url)
+        with allure.step(
+                'Checking that current url matches pattern '
+                f'"{expected_url.pattern}"'
+        ):
+            expect(self.page).to_have_url(expected_url)

@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -48,6 +49,10 @@ class CreateCourseExerciseFormComponent(BaseComponent):
         """
         self.delete_exercise_button.click(index=index)
 
+    @allure.step(
+        'Check visible create course exercise form '
+        'at index "{index}"'
+    )
     def check_visible(self, index: int, title: str, description: str) -> None:
         """
         Проверяет отображение и значения полей формы.
@@ -65,6 +70,7 @@ class CreateCourseExerciseFormComponent(BaseComponent):
         self.description_input.check_visible(index=index)
         self.description_input.check_have_value(description, index=index)
 
+    @allure.step('Fill create course exercise form at index "{index}"')
     def fill(self, index: int, title: str, description: str) -> None:
         """
         Заполняет форму задания и проверяет введенные значения.

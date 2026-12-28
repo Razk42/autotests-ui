@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -29,6 +30,7 @@ class ChartViewComponent(BaseComponent):
             "Chart"
         )
 
+    @allure.step('Check visible chart view "{title}"')
     def check_visible(self, title: str) -> None:
         """
         Проверяет отображение графика и его заголовка.
