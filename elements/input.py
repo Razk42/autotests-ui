@@ -8,31 +8,34 @@ class Input(BaseElement):
     Поле ввода.
     """
 
-    def get_locator(self, **kwargs) -> Locator:
+    def get_locator(self, nth: int = 0, **kwargs) -> Locator:
         """
         Находит тег input внутри элемента с нужным data-testid.
 
+        :param nth: Индекс элемента среди найденных на странице.
         :param kwargs: Значения для шаблона локатора.
         :return: Локатор поля.
         """
-        return super().get_locator(**kwargs).locator("input")
+        return super().get_locator(nth, **kwargs).locator("input")
 
-    def fill(self, value: str, **kwargs) -> None:
+    def fill(self, value: str, nth: int = 0, **kwargs) -> None:
         """
         Заполняет поле.
 
         :param value: Значение, которое нужно ввести.
+        :param nth: Индекс элемента среди найденных на странице.
         :param kwargs: Значения для шаблона локатора.
         """
-        locator = self.get_locator(**kwargs)
+        locator = self.get_locator(nth, **kwargs)
         locator.fill(value)
 
-    def check_have_value(self, value: str, **kwargs) -> None:
+    def check_have_value(self, value: str, nth: int = 0, **kwargs) -> None:
         """
         Проверяет значение поля.
 
         :param value: Ожидаемое значение.
+        :param nth: Индекс элемента среди найденных на странице.
         :param kwargs: Значения для шаблона локатора.
         """
-        locator = self.get_locator(**kwargs)
+        locator = self.get_locator(nth, **kwargs)
         expect(locator).to_have_value(value)
