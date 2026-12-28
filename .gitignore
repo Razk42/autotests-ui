@@ -7,3 +7,5 @@ __pycache__/
 .vscode/
 .env
 browser-state.json
+allure-results/
+allure-report/
