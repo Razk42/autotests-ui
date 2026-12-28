@@ -42,6 +42,17 @@ def dashboard_page(chromium_page: Page) -> DashboardPage:
 
 
 @pytest.fixture
+def dashboard_page_with_state(chromium_page_with_state: Page) -> DashboardPage:
+    """
+    Инициализирует страницу Dashboard для авторизованного пользователя.
+
+    :param chromium_page_with_state: Страница с авторизованной сессией.
+    :return: Готовый к использованию DashboardPage.
+    """
+    return DashboardPage(page=chromium_page_with_state)
+
+
+@pytest.fixture
 def courses_list_page(chromium_page_with_state: Page) -> CoursesListPage:
     """
     Инициализирует страницу со списком курсов.
