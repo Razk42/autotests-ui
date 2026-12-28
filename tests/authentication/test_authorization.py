@@ -2,6 +2,7 @@ import allure
 import pytest
 from allure_commons.types import Severity
 
+from config import settings
 from pages.authentication.login_page import LoginPage
 from pages.authentication.registration_page import RegistrationPage
 from pages.dashboard.dashboard_page import DashboardPage
@@ -9,15 +10,7 @@ from tools.allure.epics import AllureEpic
 from tools.allure.features import AllureFeature
 from tools.allure.stories import AllureStory
 from tools.allure.tags import AllureTag
-
-LOGIN_URL = (
-    "https://nikita-filonov.github.io/"
-    "qa-automation-engineer-ui-course/#/auth/login"
-)
-REGISTRATION_URL = (
-    "https://nikita-filonov.github.io/"
-    "qa-automation-engineer-ui-course/#/auth/registration"
-)
+from tools.routes import AppRoute
 
 
 @pytest.mark.regression
@@ -50,7 +43,7 @@ class TestAuthorization:
             email: str,
             password: str
     ):
-        login_page.visit(LOGIN_URL)
+        login_page.visit(AppRoute.LOGIN)
         login_page.login_form.fill(email=email, password=password)
         login_page.login_form.check_visible(email=email, password=password)
         login_page.click_login_button()
@@ -66,30 +59,30 @@ class TestAuthorization:
             registration_page: RegistrationPage
     ):
         # Регистрируем нового пользователя
-        registration_page.visit(REGISTRATION_URL)
+        registration_page.visit(AppRoute.REGISTRATION)
         registration_page.registration_form.fill(
-            email="user.name@gmail.com",
-            username="username",
-            password="password"
+            email=settings.test_user.email,
+            username=settings.test_user.username,
+            password=settings.test_user.password
         )
         registration_page.click_registration_button()
 
         # Проверяем, что открылась страница Dashboard, и выходим из системы
         dashboard_page.dashboard_toolbar_view.check_visible()
-        dashboard_page.navbar.check_visible("username")
+        dashboard_page.navbar.check_visible(settings.test_user.username)
         dashboard_page.sidebar.check_visible()
         dashboard_page.sidebar.click_logout()
 
         # Авторизуемся с данными созданного пользователя
         login_page.login_form.fill(
-            email="user.name@gmail.com",
-            password="password"
+            email=settings.test_user.email,
+            password=settings.test_user.password
         )
         login_page.click_login_button()
 
         # Проверяем, что снова открылась страница Dashboard
         dashboard_page.dashboard_toolbar_view.check_visible()
-        dashboard_page.navbar.check_visible("username")
+        dashboard_page.navbar.check_visible(settings.test_user.username)
         dashboard_page.sidebar.check_visible()
 
     @allure.tag(AllureTag.NAVIGATION)
@@ -100,7 +93,7 @@ class TestAuthorization:
             login_page: LoginPage,
             registration_page: RegistrationPage
     ):
-        login_page.visit(LOGIN_URL)
+        login_page.visit(AppRoute.LOGIN)
         login_page.click_registration_link()
 
         # Проверяем, что отображается пустая форма регистрации

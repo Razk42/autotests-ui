@@ -2,16 +2,13 @@ import allure
 import pytest
 from allure_commons.types import Severity
 
+from config import settings
 from pages.dashboard.dashboard_page import DashboardPage
 from tools.allure.epics import AllureEpic
 from tools.allure.features import AllureFeature
 from tools.allure.stories import AllureStory
 from tools.allure.tags import AllureTag
-
-DASHBOARD_URL = (
-    "https://nikita-filonov.github.io/"
-    "qa-automation-engineer-ui-course/#/dashboard"
-)
+from tools.routes import AppRoute
 
 
 @pytest.mark.dashboard
@@ -30,11 +27,13 @@ class TestDashboard:
             self,
             dashboard_page_with_state: DashboardPage
     ):
-        dashboard_page_with_state.visit(DASHBOARD_URL)
+        dashboard_page_with_state.visit(AppRoute.DASHBOARD)
 
         # Проверяем боковое меню и верхнюю панель
         dashboard_page_with_state.sidebar.check_visible()
-        dashboard_page_with_state.navbar.check_visible("username")
+        dashboard_page_with_state.navbar.check_visible(
+            settings.test_user.username
+        )
 
         # Проверяем заголовок страницы и графики
         dashboard_page_with_state.dashboard_toolbar_view.check_visible()

@@ -5,7 +5,8 @@ __pycache__/
 .pytest_cache/
 .idea/
 .vscode/
-.env
 browser-state.json
 allure-results/
 allure-report/
+videos/
+tracing/

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -100,7 +102,7 @@ class ImageUploadWidgetComponent(BaseComponent):
         """
         self.remove_button.click()
 
-    def upload_preview_image(self, file: str) -> None:
+    def upload_preview_image(self, file: str | Path) -> None:
         """
         Загружает изображение.
 

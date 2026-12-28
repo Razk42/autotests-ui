@@ -2,21 +2,14 @@ import allure
 import pytest
 from allure_commons.types import Severity
 
+from config import settings
 from pages.courses.courses_list_page import CoursesListPage
 from pages.courses.create_course_page import CreateCoursePage
 from tools.allure.epics import AllureEpic
 from tools.allure.features import AllureFeature
 from tools.allure.stories import AllureStory
 from tools.allure.tags import AllureTag
-
-COURSES_URL = (
-    "https://nikita-filonov.github.io/"
-    "qa-automation-engineer-ui-course/#/courses"
-)
-CREATE_COURSE_URL = (
-    "https://nikita-filonov.github.io/"
-    "qa-automation-engineer-ui-course/#/courses/create"
-)
+from tools.routes import AppRoute
 
 
 @pytest.mark.courses
@@ -32,10 +25,10 @@ class TestCourses:
     @allure.title("Check displaying of empty courses list")
     @allure.severity(Severity.NORMAL)
     def test_empty_courses_list(self, courses_list_page: CoursesListPage):
-        courses_list_page.visit(COURSES_URL)
+        courses_list_page.visit(AppRoute.COURSES)
 
         # Проверяем верхнюю панель и боковое меню
-        courses_list_page.navbar.check_visible("username")
+        courses_list_page.navbar.check_visible(settings.test_user.username)
         courses_list_page.sidebar.check_visible()
 
         # Проверяем заголовок, кнопку создания курса и пустой список курсов
@@ -51,10 +44,10 @@ class TestCourses:
     ):
         toolbar_view = create_course_page.create_course_toolbar_view
 
-        create_course_page.visit(CREATE_COURSE_URL)
+        create_course_page.visit(AppRoute.COURSES_CREATE)
 
         # Проверяем верхнюю панель, панель управления и блок без картинки
-        create_course_page.navbar.check_visible("username")
+        create_course_page.navbar.check_visible(settings.test_user.username)
         toolbar_view.check_visible()
         create_course_page.image_upload_widget.check_visible(
             is_image_uploaded=False
@@ -75,7 +68,7 @@ class TestCourses:
 
         # Загружаем картинку и проверяем, что она загружена
         create_course_page.image_upload_widget.upload_preview_image(
-            "./testdata/files/image.png"
+            settings.test_data.image_png_file
         )
         create_course_page.image_upload_widget.check_visible(
             is_image_uploaded=True
@@ -113,7 +106,7 @@ class TestCourses:
     ):
         toolbar_view = create_course_page.create_course_toolbar_view
 
-        create_course_page.visit(CREATE_COURSE_URL)
+        create_course_page.visit(AppRoute.COURSES_CREATE)
 
         # Заполняем форму, загружаем картинку и создаем курс
         create_course_page.create_course_form.fill(
@@ -124,7 +117,7 @@ class TestCourses:
             min_score="10"
         )
         create_course_page.image_upload_widget.upload_preview_image(
-            "./testdata/files/image.png"
+            settings.test_data.image_png_file
         )
         create_course_page.image_upload_widget.check_visible(
             is_image_uploaded=True

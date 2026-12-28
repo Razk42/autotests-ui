@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import allure
 
 from elements.base_element import BaseElement
@@ -15,7 +17,12 @@ class FileInput(BaseElement):
         """
         return "file input"
 
-    def set_input_files(self, file: str, nth: int = 0, **kwargs) -> None:
+    def set_input_files(
+            self,
+            file: str | Path,
+            nth: int = 0,
+            **kwargs
+    ) -> None:
         """
         Загружает файл.
 
